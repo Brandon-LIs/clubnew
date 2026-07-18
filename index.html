@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>造物芯空社 · 2026届招新 | 把想法，造出来</title>
+<meta name="description" content="造物芯空社2026届招新：STM32/ESP32嵌入式、AI人工智能、3D打印、激光切割、科创大赛。科研经费充足，专属人工智能教室，零基础也欢迎！">
+<style>
+:root{
+  --bg:#05070f;
+  --bg2:#0a0f1e;
+  --card:#0e1526;
+  --line:rgba(120,180,255,.14);
+  --cyan:#22d3ee;
+  --blue:#3b82f6;
+  --violet:#8b5cf6;
+  --gold:#fbbf24;
+  --text:#e8eefc;
+  --muted:#8fa3c8;
+  --grad:linear-gradient(120deg,#22d3ee 0%,#3b82f6 45%,#8b5cf6 100%);
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","HarmonyOS Sans SC","Microsoft YaHei","Segoe UI",sans-serif;
+  overflow-x:hidden;line-height:1.7;
+  font-size:16px;
+}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+::selection{background:rgba(34,211,238,.35)}
+
+/* ---------- 背景光斑 ---------- */
+.aurora{position:fixed;inset:0;z-index:-2;overflow:hidden;pointer-events:none}
+.aurora span{position:absolute;border-radius:50%;filter:blur(90px);opacity:.28;animation:drift 18s ease-in-out infinite alternate}
+.aurora span:nth-child(1){width:60vw;height:60vw;background:#0e4fd8;top:-20vw;left:-15vw}
+.aurora span:nth-child(2){width:50vw;height:50vw;background:#6d28d9;top:35vh;right:-20vw;animation-delay:-6s}
+.aurora span:nth-child(3){width:45vw;height:45vw;background:#0e7490;bottom:-15vw;left:10vw;animation-delay:-12s}
+@keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(6vw,-5vh) scale(1.15)}}
+.grain{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E")}
+
+/* ---------- 顶部导航 ---------- */
+nav{position:fixed;top:0;left:0;right:0;z-index:50;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:14px 5vw;transition:.35s;
+  background:linear-gradient(180deg,rgba(5,7,15,.85),rgba(5,7,15,0))}
+nav.scrolled{background:rgba(5,7,15,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding:10px 5vw}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:1px;font-size:17px}
+.logo .chip{width:30px;height:30px;border-radius:8px;background:var(--grad);display:grid;place-items:center;
+  font-size:15px;box-shadow:0 0 18px rgba(59,130,246,.6);animation:pulse 2.6s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 12px rgba(59,130,246,.45)}50%{box-shadow:0 0 26px rgba(139,92,246,.8)}}
+.nav-links{display:flex;gap:22px;font-size:14px;color:var(--muted)}
+.nav-links a{position:relative;transition:color .25s}
+.nav-links a:hover{color:#fff}
+.nav-links a::after{content:"";position:absolute;left:0;bottom:-5px;width:0;height:2px;background:var(--grad);transition:width .3s}
+.nav-links a:hover::after{width:100%}
+@media(max-width:640px){.nav-links{display:none}}
+
+/* ---------- HERO ---------- */
+header{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:110px 6vw 60px;overflow:hidden}
+#net{position:absolute;inset:0;z-index:0}
+.hero-inner{position:relative;z-index:2;max-width:860px}
+.tagline{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--cyan);
+  border:1px solid rgba(34,211,238,.35);padding:6px 16px;border-radius:99px;letter-spacing:3px;
+  background:rgba(34,211,238,.06);backdrop-filter:blur(6px);
+  animation:fadeUp .9s .1s both}
+.tagline .dot{width:7px;height:7px;border-radius:50%;background:var(--cyan);animation:blink 1.4s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+h1.title{font-size:clamp(44px,11vw,96px);font-weight:900;letter-spacing:4px;line-height:1.15;margin:26px 0 6px;
+  animation:fadeUp .9s .25s both}
+h1.title .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;
+  background-size:200% 100%;animation:shine 5s linear infinite}
+@keyframes shine{to{background-position:200% 0}}
+.sub-year{font-size:clamp(18px,4.5vw,28px);letter-spacing:12px;color:var(--muted);font-weight:300;margin-bottom:22px;animation:fadeUp .9s .4s both}
+.sub-year b{color:var(--gold);font-weight:600}
+.hero-desc{color:var(--muted);max-width:640px;margin:0 auto 36px;font-size:15.5px;animation:fadeUp .9s .55s both}
+.hero-desc em{color:#dbe7ff;font-style:normal}
+.cta-row{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;animation:fadeUp .9s .7s both}
+.btn{position:relative;display:inline-flex;align-items:center;gap:10px;padding:15px 34px;border-radius:14px;
+  font-weight:700;font-size:16px;letter-spacing:2px;transition:.3s;overflow:hidden;cursor:pointer;border:none}
+.btn-primary{background:var(--grad);color:#fff;box-shadow:0 8px 30px rgba(59,130,246,.45)}
+.btn-primary::before{content:"";position:absolute;top:0;left:-80%;width:60%;height:100%;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent);transform:skewX(-20deg);
+  animation:sweep 2.8s ease-in-out infinite}
+@keyframes sweep{0%{left:-80%}55%{left:130%}100%{left:130%}}
+.btn-primary:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 14px 44px rgba(139,92,246,.55)}
+.btn-ghost{border:1px solid var(--line);color:var(--text);background:rgba(255,255,255,.03);backdrop-filter:blur(6px)}
+.btn-ghost:hover{border-color:var(--cyan);color:var(--cyan);transform:translateY(-3px)}
+.hero-stats{display:flex;gap:clamp(18px,6vw,60px);justify-content:center;margin-top:56px;flex-wrap:wrap;animation:fadeUp .9s .85s both}
+.hstat{text-align:center}
+.hstat .num{font-size:clamp(26px,6vw,40px);font-weight:900;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hstat .lbl{font-size:12.5px;color:var(--muted);letter-spacing:2px}
+.scroll-hint{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);z-index:2;color:var(--muted);font-size:11px;letter-spacing:4px;display:flex;flex-direction:column;align-items:center;gap:8px;animation:fadeUp 1s 1.2s both}
+.scroll-hint .mouse{width:24px;height:38px;border:1.5px solid var(--muted);border-radius:14px;position:relative}
+.scroll-hint .mouse::after{content:"";position:absolute;top:7px;left:50%;width:3px;height:8px;margin-left:-1.5px;border-radius:3px;background:var(--cyan);animation:wheel 1.6s infinite}
+@keyframes wheel{0%{transform:translateY(0);opacity:1}70%{transform:translateY(12px);opacity:0}100%{opacity:0}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:translateY(0)}}
+
+/* ---------- 跑马灯 ---------- */
+.marquee{border-block:1px solid var(--line);background:rgba(255,255,255,.02);overflow:hidden;padding:14px 0;white-space:nowrap}
+.marquee .track{display:inline-flex;gap:48px;animation:scrollX 26s linear infinite;padding-right:48px}
+.marquee span{font-size:14px;letter-spacing:3px;color:var(--muted)}
+.marquee span b{color:var(--cyan);font-weight:600}
+@keyframes scrollX{to{transform:translateX(-50%)}}
+
+/* ---------- 通用 section ---------- */
+section{padding:90px 6vw;max-width:1100px;margin:0 auto;position:relative}
+.sec-head{text-align:center;margin-bottom:52px}
+.sec-kicker{font-size:12px;letter-spacing:6px;color:var(--cyan);text-transform:uppercase;margin-bottom:12px}
+.sec-title{font-size:clamp(30px,7vw,46px);font-weight:900;letter-spacing:3px}
+.sec-title .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sec-sub{color:var(--muted);margin-top:12px;font-size:15px}
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .8s cubic-bezier(.2,.7,.3,1),transform .8s cubic-bezier(.2,.7,.3,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* ---------- 社团活动 ---------- */
+.act-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media(max-width:680px){.act-grid{grid-template-columns:1fr}}
+.act-card{position:relative;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:var(--card);
+  transform-style:preserve-3d;transition:transform .5s,box-shadow .5s;cursor:pointer}
+.act-card:hover{transform:translateY(-8px);box-shadow:0 24px 60px rgba(34,150,246,.25)}
+.act-card .ph{position:relative;overflow:hidden;aspect-ratio:4/3}
+.act-card img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.3,1)}
+.act-card:hover img{transform:scale(1.08)}
+.act-card .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(5,7,15,.9))}
+.act-card .cap{position:absolute;left:0;right:0;bottom:0;padding:18px 20px;z-index:2}
+.act-card .cap h3{font-size:17px;letter-spacing:1px;margin-bottom:4px}
+.act-card .cap p{font-size:13px;color:var(--muted)}
+.act-tags{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:34px}
+.chip-tag{font-size:12.5px;color:#bfe9ff;border:1px solid rgba(34,211,238,.3);background:rgba(34,211,238,.07);
+  padding:6px 14px;border-radius:99px;letter-spacing:1px;transition:.3s}
+.chip-tag:hover{background:rgba(34,211,238,.18);transform:translateY(-2px)}
+
+/* ---------- 优秀成员 ---------- */
+.member{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);border-radius:24px;
+  overflow:hidden;background:var(--card);margin-bottom:26px;transition:.4s}
+.member:hover{border-color:rgba(34,211,238,.4);box-shadow:0 20px 60px rgba(20,80,200,.18)}
+.member.rev .m-photo{order:2}
+@media(max-width:760px){
+  .member{grid-template-columns:1fr}
+  .member.rev .m-photo{order:0}
+}
+.m-photo{position:relative;min-height:340px;overflow:hidden}
+.m-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .8s}
+.member:hover .m-photo img{transform:scale(1.06)}
+.m-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,rgba(139,92,246,.12),transparent 55%)}
+.m-info{padding:34px 32px;display:flex;flex-direction:column;justify-content:center;gap:12px}
+.m-name{font-size:24px;font-weight:900;letter-spacing:2px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.m-name .medal{font-size:11px;font-weight:600;color:#0b1020;background:linear-gradient(120deg,#fde68a,#f59e0b);
+  padding:4px 12px;border-radius:99px;letter-spacing:1px}
+.m-name .medal.silver{background:linear-gradient(120deg,#e2e8f0,#94a3b8)}
+.m-name .medal.city{background:linear-gradient(120deg,#a5f3fc,#22d3ee)}
+.m-award{color:var(--cyan);font-size:14.5px;font-weight:600;letter-spacing:.5px}
+.m-desc{color:var(--muted);font-size:14px}
+.m-highlight{margin-top:6px;border:1px solid rgba(251,191,36,.45);background:linear-gradient(120deg,rgba(251,191,36,.12),rgba(245,158,11,.05));
+  border-radius:16px;padding:18px 20px;position:relative;overflow:hidden}
+.m-highlight::before{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;
+  background:linear-gradient(100deg,transparent,rgba(255,220,120,.25),transparent);transform:skewX(-20deg);
+  animation:sweep 3.4s ease-in-out infinite}
+.m-highlight .h-title{color:var(--gold);font-weight:900;font-size:15.5px;letter-spacing:1px;margin-bottom:6px}
+.m-highlight p{color:#fde9c8;font-size:13.5px}
+.m-highlight b{color:#fff}
+
+/* ---------- 未来展望 ---------- */
+.future-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.f-card{position:relative;border:1px solid var(--line);border-radius:20px;padding:28px 24px;background:linear-gradient(160deg,rgba(255,255,255,.045),rgba(255,255,255,.01));
+  overflow:hidden;transition:.4s}
+.f-card::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:var(--grad);
+  transform:scaleX(0);transform-origin:left;transition:transform .5s}
+.f-card:hover{transform:translateY(-6px);border-color:rgba(139,92,246,.4);box-shadow:0 18px 50px rgba(80,60,220,.2)}
+.f-card:hover::before{transform:scaleX(1)}
+.f-card .ico{width:46px;height:46px;border-radius:12px;background:rgba(59,130,246,.12);border:1px solid rgba(59,130,246,.3);
+  display:grid;place-items:center;margin-bottom:16px}
+.f-card .ico svg{width:24px;height:24px;stroke:var(--cyan);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.f-card h3{font-size:17px;letter-spacing:1px;margin-bottom:8px}
+.f-card p{font-size:13.5px;color:var(--muted)}
+.f-card p b{color:#cfe4ff}
+
+/* ---------- 加入方式 ---------- */
+.join-wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:26px;align-items:stretch}
+@media(max-width:820px){.join-wrap{grid-template-columns:1fr}}
+.join-card{border:1px solid var(--line);border-radius:24px;padding:36px 32px;background:var(--card)}
+.step{display:flex;gap:16px;margin-bottom:22px}
+.step:last-child{margin-bottom:0}
+.step .n{flex:none;width:34px;height:34px;border-radius:50%;background:var(--grad);display:grid;place-items:center;
+  font-weight:900;font-size:15px;color:#fff;box-shadow:0 0 16px rgba(59,130,246,.5)}
+.step h4{font-size:16px;letter-spacing:1px;margin-bottom:4px}
+.step p{font-size:13.5px;color:var(--muted)}
+.step p b{color:var(--gold)}
+.qr-card{border:1px solid rgba(34,211,238,.3);border-radius:24px;padding:32px;text-align:center;
+  background:radial-gradient(120% 120% at 50% 0%,rgba(34,211,238,.1),rgba(14,21,38,.9) 60%);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;position:relative;overflow:hidden}
+.qr-card::before{content:"";position:absolute;inset:-2px;border-radius:24px;padding:2px;background:var(--grad);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;
+  opacity:.5;pointer-events:none;animation:borderGlow 3s ease-in-out infinite alternate}
+@keyframes borderGlow{from{opacity:.25}to{opacity:.75}}
+.qr-frame{position:relative;width:min(240px,64vw);padding:12px;background:#fff;border-radius:18px;
+  box-shadow:0 0 0 1px rgba(34,211,238,.25),0 18px 50px rgba(34,211,238,.2)}
+.qr-frame img{width:100%;border-radius:8px}
+.qr-frame .corner{position:absolute;width:22px;height:22px;border:3px solid var(--cyan)}
+.qr-frame .c1{top:-6px;left:-6px;border-right:none;border-bottom:none;border-radius:6px 0 0 0}
+.qr-frame .c2{top:-6px;right:-6px;border-left:none;border-bottom:none;border-radius:0 6px 0 0}
+.qr-frame .c3{bottom:-6px;left:-6px;border-right:none;border-top:none;border-radius:0 0 0 6px}
+.qr-frame .c4{bottom:-6px;right:-6px;border-left:none;border-top:none;border-radius:0 0 6px 0}
+.qr-frame .scanline{position:absolute;left:8px;right:8px;height:3px;border-radius:3px;
+  background:linear-gradient(90deg,transparent,var(--cyan),transparent);
+  animation:scan 2.2s ease-in-out infinite;box-shadow:0 0 12px var(--cyan)}
+@keyframes scan{0%,100%{top:10%}50%{top:88%}}
+.qq-line{font-size:15px;color:var(--muted)}
+.qq-line b{color:#fff;font-size:17px;letter-spacing:1px}
+.copy-btn{margin-top:4px;font-size:13px;color:var(--cyan);border:1px solid rgba(34,211,238,.4);
+  padding:8px 20px;border-radius:99px;cursor:pointer;background:rgba(34,211,238,.06);transition:.3s;letter-spacing:1px}
+.copy-btn:hover{background:rgba(34,211,238,.16)}
+.gift{margin-top:26px;border-radius:20px;padding:24px;text-align:center;
+  background:linear-gradient(120deg,rgba(139,92,246,.16),rgba(34,211,238,.1));border:1px dashed rgba(139,92,246,.55)}
+.gift .g-title{font-size:18px;font-weight:900;letter-spacing:2px;margin-bottom:6px}
+.gift .g-title .grad{background:linear-gradient(120deg,#fbbf24,#f472b6,#8b5cf6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.gift p{font-size:13.5px;color:var(--muted)}
+.gift p b{color:var(--gold)}
+
+/* ---------- 页脚 ---------- */
+footer{border-top:1px solid var(--line);padding:44px 6vw 60px;text-align:center;color:var(--muted);font-size:13px}
+footer .f-logo{font-size:20px;font-weight:900;letter-spacing:4px;background:var(--grad);
+  -webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:10px}
+
+
+.toast{position:fixed;top:70px;left:50%;transform:translate(-50%,-20px);z-index:99;background:rgba(14,21,38,.95);
+  border:1px solid rgba(34,211,238,.4);color:#bfe9ff;padding:10px 22px;border-radius:99px;font-size:13.5px;
+  opacity:0;pointer-events:none;transition:.35s;letter-spacing:1px}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+
+<div class="aurora"><span></span><span></span><span></span></div>
+<div class="grain"></div>
+<div class="toast" id="toast">已复制 QQ 群链接，快去粘贴打开吧～</div>
+
+<nav id="nav">
+  <div class="logo"><span class="chip">⚡</span>造物芯空社</div>
+  <div class="nav-links">
+    <a href="#activities">社团活动</a>
+    <a href="#members">优秀成员</a>
+    <a href="#future">未来展望</a>
+    <a href="#join">加入方式</a>
+  </div>
+</nav>
+
+<!-- ================= HERO ================= -->
+<header>
+  <canvas id="net"></canvas>
+  <div class="hero-inner">
+    <div class="tagline"><span class="dot"></span>CREATE · CODE · CONQUER</div>
+    <h1 class="title">造物<span class="grad">芯空</span>社</h1>
+    <div class="sub-year">2026 届 <b>招新启航</b></div>
+    <p class="hero-desc">
+      在这里，电路板是我们的画布，代码是我们的语言。<br>
+      <em>STM32 / ESP32 / 行空板 M10·K10</em> 点亮硬件，<em>人工智能</em> 赋予灵魂，
+      <em>3D 打印与激光切割</em> 让想象落地成形。<br>
+      我们征战各级青少年科创大赛 —— 互相交流，互相学习，把想法，造出来。
+    </p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="#join">立即加入我们</a>
+      <a class="btn btn-ghost" href="#members">看看大神社员</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hstat"><div class="num" data-count="10">0</div><div class="lbl">软硬件研究方向</div></div>
+      <div class="hstat"><div class="num" data-count="3">0</div><div class="lbl">省级以上奖项</div></div>
+      <div class="hstat"><div class="num" data-count="100" data-suffix="%">0</div><div class="lbl">科研经费保障</div></div>
+      <div class="hstat"><div class="num" data-count="0">∞</div><div class="lbl">创意与可能</div></div>
+    </div>
+  </div>
+  <div class="scroll-hint"><div class="mouse"></div>下滑探索</div>
+</header>
+
+<!-- ================= 跑马灯 ================= -->
+<div class="marquee">
+  <div class="track" id="marquee-track">
+    <span><b>STM32</b> 嵌入式开发</span><span><b>ESP32</b> 物联网</span><span><b>行空板 M10·K10</b></span>
+    <span><b>AI</b> 人工智能</span><span><b>3D 打印</b> 建模</span><span><b>激光切割</b></span>
+    <span><b>Python</b> 编程</span><span><b>电子信息</b></span><span><b>科创大赛</b> 市·省·国</span><span><b>开源硬件</b></span>
+  </div>
+</div>
+
+<!-- ================= 社团活动 ================= -->
+<section id="activities">
+  <div class="sec-head reveal">
+    <div class="sec-kicker">CLUB ACTIVITIES</div>
+    <div class="sec-title">社团<span class="grad">活动</span></div>
+    <p class="sec-sub">专属新建人工智能教室 · 动手实践 · 每周都有新项目诞生</p>
+  </div>
+  <div class="act-grid">
+    <div class="act-card reveal">
+      <div class="ph"><img src="images/activity-1.jpg" alt="社团成员在教室协作焊接与调试电路" loading="lazy"></div>
+      <div class="cap"><h3>协作攻坚 · 硬件实战</h3><p>社员们围在实验台前，焊接、调试、排查问题，一起把作品做出来</p></div>
+    </div>
+    <div class="act-card reveal">
+      <div class="ph"><img src="images/activity-2.jpg" alt="社员制作航模飞行器" loading="lazy"></div>
+      <div class="cap"><h3>亲手造物 · 航模制作</h3><p>从机架到飞控，从 3D 打印件到整机组装，专注是我们的日常</p></div>
+    </div>
+  </div>
+  <div class="act-tags reveal">
+    <span class="chip-tag">单片机开发</span><span class="chip-tag">AI 模型训练</span><span class="chip-tag">PCB 设计</span>
+    <span class="chip-tag">3D 建模打印</span><span class="chip-tag">激光切割</span><span class="chip-tag">航模无人机</span>
+    <span class="chip-tag">科创项目孵化</span><span class="chip-tag">赛前集训</span>
+  </div>
+</section>
+
+<!-- ================= 优秀成员 ================= -->
+<section id="members">
+  <div class="sec-head reveal">
+    <div class="sec-kicker">STAR MEMBERS</div>
+    <div class="sec-title">优秀<span class="grad">成员</span></div>
+    <p class="sec-sub">他们从这里出发，站上省市级领奖台 —— 下一个，就是你</p>
+  </div>
+
+  <!-- 肖翰霖 -->
+  <div class="member reveal">
+    <div class="m-photo"><img src="images/member-xiaohanlin.jpg" alt="肖翰霖 在第40届湖北省青少年科技创新大赛现场展示项目" loading="lazy"></div>
+    <div class="m-info">
+      <div class="m-name">肖翰霖 <span class="medal">省级一等奖</span></div>
+      <div class="m-award">第40届湖北省青少年科技创新大赛 · 省级一等奖</div>
+      <p class="m-desc">参赛项目「基于 AI 的 Mesh 网络自适应路由优化系统」—— 自制 PCB、3D 打印外壳、ESP32-C6 主控，软硬件全栈落地，让每个节点拥有 AI 大脑。</p>
+      <div class="m-highlight">
+        <div class="h-title">★ 重磅 · 出征全国大赛</div>
+        <p><b>七月底，他将代表湖北省出征全国青少年科技创新大赛！</b>若成功获奖，有望斩获<b>十万元奖金</b>、<b>中科院院士科研指导</b>与<b>重点高校直接保送名额</b>。让我们一起为他加油！</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 肖文博 -->
+  <div class="member rev reveal">
+    <div class="m-photo"><img src="images/member-xiaowenbo.jpg" alt="肖文博与其他学校优秀学生友好交流" loading="lazy"></div>
+    <div class="m-info">
+      <div class="m-name">肖文博 <span class="medal">省级多项大奖</span></div>
+      <div class="m-award">从零起步 · 四个月斩获省级多项科创大奖</div>
+      <p class="m-desc">肖文博同学，受肖翰霖邀请，于4月入社，从零开始学习软件、电路、结构等多种科创知识，凭借不懈努力，在短短数月内获得省级多项科创比赛大奖。</p>
+      <p class="m-desc" style="color:var(--cyan);font-size:14.5px;font-weight:600;margin-top:4px">只要心有所向，从零也可作为。</p>
+    </div>
+  </div>
+
+  <!-- 阎睿琛 -->
+  <div class="member rev reveal">
+    <div class="m-photo"><img src="images/member-yanruichen.jpg" alt="阎睿琛 获奖风采" loading="lazy"></div>
+    <div class="m-info">
+      <div class="m-name">阎睿琛 <span class="medal silver">省级二等奖</span></div>
+      <div class="m-award">湖北省青少年科技创新大赛 · 省级二等奖</div>
+      <p class="m-desc">以扎实的工程能力与创新的项目设计征服评委，在强手如林的省赛舞台上脱颖而出，是社团嵌入式方向的骨干力量。</p>
+    </div>
+  </div>
+
+  <!-- 陈奕鸣 -->
+  <div class="member reveal">
+    <div class="m-photo"><img src="images/member-chenyiming.jpg" alt="陈奕鸣 获奖风采" loading="lazy"></div>
+    <div class="m-info">
+      <div class="m-name">陈奕鸣 <span class="medal city">市级获奖</span></div>
+      <div class="m-award">宜昌市科技创新活动 · 获奖</div>
+      <p class="m-desc">在市级科技创新活动中表现亮眼，用创意与执行力证明：只要敢想敢做，新人也能快速登上领奖台。</p>
+    </div>
+  </div>
+
+  <!-- 合照 -->
+  <div class="member reveal">
+    <div class="m-photo"><img src="images/member-duo.jpg" alt="肖翰霖与肖文博合照" loading="lazy"></div>
+    <div class="m-info">
+      <div class="m-name">肖翰霖 × 肖文博 <span class="medal">省级一等奖</span></div>
+      <div class="m-award">湖北省学生数字信息素养提升实践活动 · 一等奖（共同获得）</div>
+      <p class="m-desc">黄金搭档，并肩夺冠。一个人的灵光乍现，加上另一个人的严谨实现，就是一等奖的样子。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 未来展望 ================= -->
+<section id="future">
+  <div class="sec-head reveal">
+    <div class="sec-kicker">OUR FUTURE</div>
+    <div class="sec-title">未来<span class="grad">展望</span></div>
+    <p class="sec-sub">硬件、经费、舞台 —— 我们全部备好，只等你来</p>
+  </div>
+  <div class="future-grid">
+    <div class="f-card reveal">
+      <div class="ico"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M1 9h3M1 15h3M20 9h3M20 15h3"/></svg></div>
+      <h3>顶配科创装备</h3>
+      <p>社团拥有<b>大量科创器材</b>：<b>高端显卡</b>算力、各类智能设备、STM32/ESP32/行空板全家桶，随便用、放心造。</p>
+    </div>
+    <div class="f-card reveal">
+      <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 1 7 7c0 2.4-1.2 4.2-2.6 5.7-.9 1-1.4 1.8-1.4 3.3h-6c0-1.5-.5-2.3-1.4-3.3C6.2 13.2 5 11.4 5 9a7 7 0 0 1 7-7z"/><path d="M9 21h6"/></svg></div>
+      <h3>专属人工智能教室</h3>
+      <p>学校<b>新建的人工智能教室</b>是社团专属基地：宽敞工位、投影设备、工具墙，下课就能来“泡实验室”。</p>
+    </div>
+    <div class="f-card reveal">
+      <div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M15.5 9.5c-.7-1-2-1.5-3.5-1.5-1.8 0-3 .9-3 2.2 0 3 6.5 1.5 6.5 4.3 0 1.3-1.5 2.3-3.5 2.3-1.5 0-2.8-.6-3.5-1.5"/></svg></div>
+      <h3>科研经费充足</h3>
+      <p>项目耗材、元器件、开发板统统报销。<b>你感兴趣的产品，社团也可以采购</b> —— 好想法，从不被预算限制。</p>
+    </div>
+    <div class="f-card reveal">
+      <div class="ico"><svg viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M17 4H7v5a5 5 0 0 0 10 0V4z"/><path d="M17 5h3a2 2 0 0 1-2 4h-1M7 5H4a2 2 0 0 0 2 4h1"/></svg></div>
+      <h3>赛事直通车</h3>
+      <p>每年大量<b>外出培训与比赛机会</b>，征战<b>市、省、国家级赛事</b>，赢取<b>丰厚奖金</b>与<b>高校优录资格</b>，为升学加码。</p>
+    </div>
+    <div class="f-card reveal">
+      <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 2l2.4 4.9 5.4.8-3.9 3.8.9 5.4-4.8-2.5-4.8 2.5.9-5.4L4.2 7.7l5.4-.8z"/></svg></div>
+      <h3>以赛促学 · 项目孵化</h3>
+      <p>学长手把手带项目：从选题、方案、制作到论文答辩全流程打磨，让你的创意变成拿得出手的<b>获奖作品</b>。</p>
+    </div>
+    <div class="f-card reveal">
+      <div class="ico"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.5"/><path d="M15.5 14.5a5 5 0 0 1 6 5"/></svg></div>
+      <h3>温暖的科创大家庭</h3>
+      <p>互相交流、互相学习是社训。无论大神还是萌新，在这里都有同桌、有战友、有一起熬夜调试的<b>革命友谊</b>。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 加入方式 ================= -->
+<section id="join">
+  <div class="sec-head reveal">
+    <div class="sec-kicker">JOIN US</div>
+    <div class="sec-title">加入<span class="grad">方式</span></div>
+    <p class="sec-sub">2026 届招新通道正式开启 · 名额有限，先到先得</p>
+  </div>
+  <div class="join-wrap">
+    <div class="join-card reveal">
+      <div class="step">
+        <div class="n">1</div>
+        <div><h4>扫码加入招新 QQ 群</h4><p>右侧扫码（或长按识别）加入 2026 届招新群，群内会发布面试与活动安排。</p></div>
+      </div>
+      <div class="step">
+        <div class="n">2</div>
+        <div><h4>有基础？直达社长</h4><p>有编程、电子、建模等相关基础的同学，可直接添加<b>社长 QQ：3970588157</b>，聊聊你的项目与想法。</p></div>
+      </div>
+      <div class="step">
+        <div class="n">3</div>
+        <div><h4>零基础？同样欢迎！</h4><p>只要对<b>编程技术、智能创作、人工智能、3D 打印</b>感兴趣，我们都欢迎。学长学姐从零带起，包教包会。</p></div>
+      </div>
+      <div class="gift">
+        <div class="g-title"><span class="grad">前 10 位报名者 · 专属好礼</span></div>
+        <p>将获得由<b>优秀成员亲笔签名</b>的 <b>3D 打印纪念品摆件</b>一份 —— 限量十份，拼手速的时候到了！</p>
+      </div>
+    </div>
+    <div class="qr-card reveal">
+      <div class="qr-frame">
+        <span class="corner c1"></span><span class="corner c2"></span><span class="corner c3"></span><span class="corner c4"></span>
+        <div class="scanline"></div>
+        <img src="images/qq-group-qr.png" alt="造物芯空社 2026 招新 QQ 群二维码">
+      </div>
+      <div class="qq-line">招新 QQ 群 · 扫码即入<br><b>https://qm.qq.com/q/caa248gkSs</b></div>
+      <button class="copy-btn" id="copyBtn">一键复制群链接</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="f-logo">造物芯空社</div>
+  <p>把想法，造出来 · Create What You Imagine</p>
+  <p style="margin-top:8px;opacity:.6">© 2026 造物芯空社 · 互相交流 · 互相学习</p>
+</footer>
+
+
+<script>
+/* ---------- 导航栏滚动态 ---------- */
+const nav=document.getElementById('nav');
+addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>40),{passive:true});
+
+/* ---------- 跑马灯内容复制 ---------- */
+const track=document.getElementById('marquee-track');
+track.innerHTML+=track.innerHTML;
+
+/* ---------- 粒子连线（HERO） ---------- */
+(function(){
+  const cv=document.getElementById('net'),ctx=cv.getContext('2d');
+  let W,H,pts=[],raf;
+  const DPR=Math.min(devicePixelRatio||1,2);
+  function resize(){
+    W=cv.clientWidth=cv.parentElement.clientWidth;
+    H=cv.clientHeight=cv.parentElement.clientHeight;
+    cv.width=W*DPR;cv.height=H*DPR;ctx.setTransform(DPR,0,0,DPR,0,0);
+    const n=Math.min(90,Math.floor(W*H/16000));
+    pts=Array.from({length:n},()=>({
+      x:Math.random()*W,y:Math.random()*H,
+      vx:(Math.random()-.5)*.45,vy:(Math.random()-.5)*.45,
+      r:Math.random()*1.6+.6
+    }));
+  }
+  let mx=-999,my=-999;
+  cv.parentElement.addEventListener('pointermove',e=>{
+    const r=cv.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top;
+  },{passive:true});
+  function step(){
+    ctx.clearRect(0,0,W,H);
+    for(const p of pts){
+      p.x+=p.vx;p.y+=p.vy;
+      if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;
+      ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,7);
+      ctx.fillStyle='rgba(120,190,255,.8)';ctx.fill();
+    }
+    for(let i=0;i<pts.length;i++){
+      for(let j=i+1;j<pts.length;j++){
+        const a=pts[i],b=pts[j],dx=a.x-b.x,dy=a.y-b.y,d=dx*dx+dy*dy;
+        if(d<120*120){
+          ctx.strokeStyle=`rgba(80,150,255,${(1-d/14400)*.35})`;
+          ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();
+        }
+      }
+      const a=pts[i],dx=a.x-mx,dy=a.y-my,d=dx*dx+dy*dy;
+      if(d<160*160){
+        ctx.strokeStyle=`rgba(34,211,238,${(1-d/25600)*.6})`;
+        ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(mx,my);ctx.stroke();
+      }
+    }
+    raf=requestAnimationFrame(step);
+  }
+  resize();step();
+  addEventListener('resize',resize);
+  document.addEventListener('visibilitychange',()=>document.hidden?cancelAnimationFrame(raf):step());
+})();
+
+/* ---------- 滚动显现 ---------- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}
+}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+/* ---------- 数字滚动 ---------- */
+const cio=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting)return;
+  const el=e.target,end=+el.dataset.count,suf=el.dataset.suffix||'';
+  if(!end){el.textContent='∞';cio.unobserve(el);return}
+  const t0=performance.now(),dur=1600;
+  (function tick(t){
+    const p=Math.min((t-t0)/dur,1),v=Math.round(end*(1-Math.pow(1-p,3)));
+    el.textContent=(end>=100&&end%100===0?v+'+':v)+suf;
+    if(p<1)requestAnimationFrame(tick);
+  })(t0);
+  cio.unobserve(el);
+}),{threshold:.6});
+document.querySelectorAll('[data-count]').forEach(el=>cio.observe(el));
+
+/* ---------- 卡片 3D 倾斜（仅桌面） ---------- */
+if(matchMedia('(hover:hover) and (pointer:fine)').matches){
+  document.querySelectorAll('.act-card').forEach(card=>{
+    card.addEventListener('mousemove',e=>{
+      const r=card.getBoundingClientRect(),
+        x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+      card.style.transform=`translateY(-8px) rotateX(${-y*6}deg) rotateY(${x*8}deg)`;
+    });
+    card.addEventListener('mouseleave',()=>card.style.transform='');
+  });
+}
+
+/* ---------- 复制群链接 ---------- */
+document.getElementById('copyBtn').addEventListener('click',async()=>{
+  const url='https://qm.qq.com/q/caa248gkSs';
+  try{await navigator.clipboard.writeText(url)}
+  catch(_){
+    const ta=document.createElement('textarea');ta.value=url;document.body.appendChild(ta);
+    ta.select();document.execCommand('copy');ta.remove();
+  }
+  const t=document.getElementById('toast');
+  t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200);
+});
+</script>
+</body>
+</html>
